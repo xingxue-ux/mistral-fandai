@@ -1,0 +1,12 @@
+{
+  "name": "mistral-fandai",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Keeps the local Mistral billing-route proxy (127.0.0.1:8788) alive for the mistral route.",
+  "type": "module",
+  "main": "index.js",
+  "exports": {
+    ".": "./index.js",
+    "./package.json": "./package.json"
+  }
+}

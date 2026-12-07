@@ -1,0 +1,17 @@
+# 把本文件里的片段追加到 $DSH_HOME/profiles/<profile>/cordis.patch.yml 末尾。
+#
+# 1) 反代插件：巡检 127.0.0.1:8788，看护进程死了就拉起
+- insert:
+    - id: mistral反代
+      name: /root/.dsh/local-plugins/mistral-fandai/index.js
+
+# 2) mistral 路由指向反代（其余字段按自己的模型列表填）
+- id: llm-pi-ai
+  name: "@deepseek-ai/dsh-llm-pi-ai"
+  config:
+    providers:
+      mistral:
+        apiKeyEnv: MISTRAL_API_KEY
+        baseURL: http://127.0.0.1:8788
+        models:
+          - id: deepseek-v4-1-flash-1017
