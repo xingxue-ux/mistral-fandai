@@ -21,13 +21,18 @@ DSH ──Bearer──▶ 127.0.0.1:8788 (注入 call_source) ──Bearer──
 
 依赖 Node 18+，零第三方包。
 
-## 安装
+## 安装（推荐直接装插件）
+
+插件、反代、看护都在本仓库，一条命令装完：
 
 ```sh
-sh install.sh            # 拷到 /root/scripts 与 $DSH_HOME/local-plugins/mistral-fandai
+git clone https://github.com/xingxue-ux/mistral-fandai.git
+cd mistral-fandai && sh install.sh
 ```
 
-再往 `$DSH_HOME/profiles/<profile>/cordis.patch.yml` 末尾追加：
+`install.sh` 会把脚本放到 `/root/scripts`、插件放到 `$DSH_HOME/local-plugins/mistral-fandai`，顺手起一次反代（幂等，已跑着就跳过）。
+
+装完只剩一步：往 `$DSH_HOME/profiles/<profile>/cordis.patch.yml` 末尾追加：
 
 ```yaml
 - insert:
